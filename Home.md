@@ -4,6 +4,13 @@
 # OpenCVのインストール方法について
 raspbianやwslやubuntuにOpenCVをインストールすることがちょくちょくあったので忘れないようにメモとして残しておくことにした。  
 今回はrspbian boostでインストールしているが、他でも概ねやり方は変わらない...と信じている。
+## 環境など
+* ラズパイ
+   * Raspberry Pi3 model B+
+* raspbian(`cat /etc/debian_version`で確認)
+   * 10.1
+* 本体SDカード
+   * 32GB
 ## 前提
 * gitコマンドを確認する。入っていなかったら下記のようにして入れる。
     
@@ -35,7 +42,8 @@ raspbianやwslやubuntuにOpenCVをインストールすることがちょくち
     ```
     $ cmake -DOPENCV_EXTRA_MODULES_PATH=../../opencv_contrib/modules -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr/local ..
     ```
-1. mekeする。`-j4`というのはmakeのオプションで、[処理を高速化](https://www.na3.jp/entry/20070927/p1)できるらしい。OpenCVのインストール方法を紹介しているページのなかに、たまに`-j8`とかやっている場合があるが、少なくともラズパイ3.0b+でやる場合は下記の通りmakeするのが無難だと思われる。(-j8でやった結果処理の限界を超えたのかラズパイが固まってしまったので...)  
+1. mekeする。`-j4`というのはmakeのオプションで、[処理を高速化](https://www.na3.jp/entry/20070927/p1)できるらしい。  
+OpenCVのインストール方法を紹介しているページのなかに、たまに`-j8`とかやっている場合があるが、少なくともラズパイ3.0b+でやる場合は下記の通りmakeするのが無難だと思われる。(-j8でやった結果処理の限界を超えたのかラズパイが固まってしまったので...)  
 makeには1,2時間ほどかかるので何か別のことをしていると良い。
     
     ```
